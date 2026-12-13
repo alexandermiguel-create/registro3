@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10152b">
+    <title>Colportaje PRO 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">📖</div>
+            <div>
+                <h2>COLPORTAJE</h2>
+                <small>Sistema PRO 2026</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" data-section="dashboard">▦ Dashboard</button>
+            <button class="nav-btn" data-section="ventas">＋ Nueva venta</button>
+            <button class="nav-btn" data-section="catalogo">▤ Catálogo</button>
+            <button class="nav-btn" data-section="historial">◷ Historial</button>
+            <button class="nav-btn" data-section="deudas">＄ Créditos y deudas</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>CONTROL DE COLPORTAJE</p>
+            <small>Versión 2.0 • 2026</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Bienvenido a tu sistema de ventas.</p>
+            </div>
+            <button class="export-btn" id="exportar">↓ Exportar CSV</button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="section active" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <span>RESUMEN GENERAL</span>
+                    <h2>Tu negocio, bajo control.</h2>
+                    <p>Administra tus libros y ventas desde un solo lugar.</p>
+                </div>
+                <div class="welcome-icon">📚</div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span>VENTAS TOTALES</span>
+                    <strong id="stat-ventas">$0.00</strong>
+                    <small>Importe vendido</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>LIBROS VENDIDOS</span>
+                    <strong id="stat-libros">0</strong>
+                    <small>Unidades registradas</small>
+                </article>
+
+                <article class="stat-card green">
+                    <span>COMISIÓN DEL 10%</span>
+                    <strong id="stat-comision">$0.00</strong>
+                    <small>Sobre ventas registradas</small>
+                </article>
+
+                <article class="stat-card orange">
+                    <span>DINERO PENDIENTE</span>
+                    <strong id="stat-deuda">$0.00</strong>
+                    <small>Créditos por cobrar</small>
+                </article>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Ventas recientes</h3>
+                        <button class="text-btn" data-go="historial">Ver todas</button>
+                    </div>
+                    <div id="ventas-recientes" class="recent-list">
+                        <p class="empty">Todavía no hay ventas registradas.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Resumen financiero</h3>
+                    </div>
+
+                    <div class="finance-row">
+                        <span>Ventas totales</span>
+                        <strong id="fin-ventas">$0.00</strong>
+                    </div>
+                    <div class="finance-row">
+                        <span>Pagos recibidos</span>
+                        <strong id="fin-pagado">$0.00</strong>
+                    </div>
+                    <div class="finance-row">
+                        <span>Por cobrar</span>
+                        <strong id="fin-pendiente">$0.00</strong>
+                    </div>
+                    <div class="finance-row commission">
+                        <span>10% de ventas</span>
+                        <strong id="fin-comision">$0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Libros más vendidos</h3>
+                </div>
+                <div id="mas-vendidos" class="recent-list">
+                    <p class="empty">Sin información todavía.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- NUEVA VENTA -->
+        <section class="section" id="ventas">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Registrar nueva venta</h3>
+                    <span class="status">Nueva operación</span>
+                </div>
+
+                <form id="form-venta" class="form-grid">
+
+                    <label class="full">
+                        Buscar libro
+                        <input list="lista-catalogo" id="venta-libro"
+                               placeholder="Escribe el nombre o clave..." required>
+                        <datalist id="lista-catalogo"></datalist>
+                    </label>
+
+                    <label>
+                        Cliente
+                        <input id="cliente" placeholder="Nombre del comprador">
+                    </label>
+
+                    <label>
+                        Cantidad
+                        <input type="number" id="cantidad" min="1" step="1" value="1" required>
+                    </label>
+
+                    <label>
+                        Tipo de pago
+                        <select id="tipo-pago">
+                            <option value="Contado">Contado</option>
+                            <option value="Crédito">Crédito</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Precio unitario ($)
+                        <input type="number" id="precio-unitario" min="0" step="0.01" required>
+                    </label>
+
+                    <label>
+                        Abono inicial ($)
+                        <input type="number" id="abono" min="0" step="0.01" value="0">
+                    </label>
+
+                    <div class="sale-preview full">
+                        <div>
+                            <span>Total de la venta</span>
+                            <strong id="vista-total">$0.00</strong>
+                        </div>
+                        <div>
+                            <span>10% de comisión</span>
+                            <strong id="vista-comision">$0.00</strong>
+                        </div>
+                    </div>
+
+                    <button class="primary-btn full" type="submit">
+                        ＋ Guardar venta
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section class="section" id="catalogo">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Catálogo de libros</h3>
+                    <span id="total-catalogo" class="status">0 libros</span>
+                </div>
+
+                <div class="filters">
+                    <input id="buscar-catalogo" placeholder="🔍 Buscar libro o clave...">
+                    <select id="categoria-catalogo">
+                        <option value="TODAS">Todas las categorías</option>
+                    </select>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Clave</th>
+                                <th>Libro</th>
+                                <th>Categoría</th>
+                                <th>Contado</th>
+                                <th>Crédito</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-catalogo"></tbody>
+                    </table>
+                </div>
+
+                <h3 class="subheading">Agregar nuevo libro</h3>
+                <form id="form-libro" class="form-grid">
+                    <label>Clave
+                        <input id="nuevo-clave" required>
+                    </label>
+                    <label>Nombre
+                        <input id="nuevo-nombre" required>
+                    </label>
+                    <label>Categoría
+                        <input id="nuevo-categoria" required>
+                    </label>
+                    <label>Precio contado
+                        <input type="number" id="nuevo-contado" min="0" step="0.01" required>
+                    </label>
+                    <label>Precio crédito
+                        <input type="number" id="nuevo-credito" min="0" step="0.01" required>
+                    </label>
+                    <button class="primary-btn full" type="submit">Agregar libro</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="section" id="historial">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Historial de ventas</h3>
+                    <span class="status">Todas las operaciones</span>
+                </div>
+                <div class="filters">
+                    <input id="buscar-historial" placeholder="Buscar por libro o cliente...">
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Libro</th>
+                                <th>Cliente</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th>Pagado</th>
+                                <th>Pendiente</th>
+                                <th>Pago</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-historial"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEUDAS -->
+        <section class="section" id="deudas">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3>Control de créditos</h3>
+                    <strong id="total-pendiente">$0.00</strong>
+                </div>
+                <div id="lista-deudas">
+                    <p class="empty">No hay pagos pendientes.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Registro de Colportaje PRO © 2026
+            <br>Los datos se guardan en este dispositivo.
+        </footer>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
